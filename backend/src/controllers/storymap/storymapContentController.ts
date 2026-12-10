@@ -247,7 +247,7 @@ export const storymapContentControllers = {
       // Si une nouvelle URL est fournie et qu'elle est différente de l'ancienne
       // OU si l'image est vide (suppression explicite par l'utilisateur)
       if (
-        storymapToUpdate.image_url &&
+        isLocalImageUrl(storymapToUpdate.image_url) &&
         image_url !== undefined && // Le champ a été envoyé dans la requête
         storymapToUpdate.image_url !== image_url // Et il est différent de ce qu'on a en base
       ) {
