@@ -124,7 +124,7 @@ const MapSection = ({
 				boxZoom={!isMobile}
 				style={{
 					height: "100dvh",
-					width: isMobile ? "90vwh" : "70vw",
+					width: isMobile ? "90vw" : "70vw",
 					zIndex: 0,
 				}}
 			>

@@ -8,6 +8,7 @@ import ModalComponent from "../../../common/modal/ModalComponent";
 import UpdatePointSetContent from "../../../common/modal/UpdatePointSetContent";
 import TooltipComponent from "../../../common/tooltip/TooltipComponent";
 import ErrorComponent from "../../errorComponent/ErrorComponent";
+import LabelComponent from "../../inputComponent/LabelComponent";
 import PointSetUploadForm from "../../mapForm/pointSetUploadForm/PointSetUploadForm";
 import FormTitleComponent from "../common/FormTitleComponent";
 import EditorComponent from "../wysiwygBlock/EditorComponent";
@@ -71,6 +72,7 @@ export type simpleMapInputsType = {
   content1_lang2: string;
   content2_lang1: string;
   content3?: string;
+  size?: string;
 };
 
 /**
@@ -237,7 +239,11 @@ const SimpleMapForm = () => {
     setValue,
     formState: { errors },
   } = useForm<simpleMapInputsType>({
-    defaultValues: block as simpleMapInputsType,
+    // taille "grande" par défaut (nouveau bloc ou bloc créé avant l'option de taille)
+    defaultValues: {
+      ...(block as simpleMapInputsType),
+      size: block?.size || "large",
+    },
   });
 
   const handleDeletePointSet = async (pointSetId: string) => {
@@ -398,14 +404,12 @@ const SimpleMapForm = () => {
             if (input.type === "select") {
               return (
                 <div key={input.name} className={style.mapFormInputContainer}>
-                  <div className={style.labelContainer}>
-                    <label htmlFor={input.name}>
-                      {input[`label_${language}`]}{" "}
-                      {input.required.value && (
-                        <span style={{ color: "#9d2121" }}>*</span>
-                      )}
-                    </label>
-                  </div>
+                  <LabelComponent
+                    htmlFor={input.name}
+                    label={input[`label_${language}`]}
+                    description={input[`description_${language}`] ?? ""}
+                    isRequired={input.required.value}
+                  />
                   <div className={style.inputContainer}>
                     <select
                       {...register(input.name as keyof simpleMapInputsType, {

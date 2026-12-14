@@ -34,6 +34,10 @@ export class Block extends BaseEntity {
 	@Column({ type: "text", nullable: true })
 	content3?: string | null;
 
+	// taille d'affichage du bloc (ex. cartes : small, medium, large)
+	@Column({ type: "text", nullable: true })
+	size?: string | null;
+
 	@Column({ type: "int", nullable: true })
 	position!: number | null;
 

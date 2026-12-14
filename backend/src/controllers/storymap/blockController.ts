@@ -71,6 +71,7 @@ export const blockController = {
         content2_lang1,
         content2_lang2,
         content3,
+        size,
         parentId,
         storymapId,
         typeName,
@@ -112,6 +113,7 @@ export const blockController = {
         content2_lang1,
         content2_lang2,
         content3: content3 || null,
+        size: size || null,
         position: isLayoutChild ? null : position.max + 1,
         parent: parentId,
         storymap: storymapId,
@@ -180,6 +182,7 @@ export const blockController = {
         content2_lang1,
         content2_lang2,
         content3,
+        size,
         parentId,
       } = req.body;
 
@@ -190,6 +193,7 @@ export const blockController = {
         content2_lang1,
         content2_lang2,
         content3,
+        size,
         parent: parentId,
       });
 

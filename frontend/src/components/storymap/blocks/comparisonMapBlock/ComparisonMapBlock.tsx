@@ -175,6 +175,8 @@ const ComparisonMapBlock = ({
     <>
       <div
         id={mapName}
+        // taille choisie dans le formulaire ("grande" pour les blocs créés avant l'option)
+        data-size={blockContent.size || "large"}
         style={{ filter: hasGrayScale ? "grayscale(100%)" : "none" }}
       />
       {sanitizedTitle && (

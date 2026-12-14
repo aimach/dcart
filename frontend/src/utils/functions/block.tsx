@@ -31,6 +31,7 @@ const requiredBlockKeys: string[] = [
   "content2_lang1",
   "content2_lang2",
   "content3",
+  "size",
   "parentId",
   "storymapId",
   "typeName",

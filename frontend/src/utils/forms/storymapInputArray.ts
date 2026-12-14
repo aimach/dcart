@@ -453,6 +453,26 @@ const imageInputs: InputType[] = [
   },
 ];
 
+// taille d'affichage commune aux cartes simple et de comparaison
+const mapSizeInput: InputType = {
+  label_fr: "Taille de la carte",
+  label_en: "Map size",
+  description_fr:
+    "Une carte 'petite' fera 50% de la largeur de la page, une carte 'moyenne' 65% et une carte 'grande' 80% (taille par défaut). Sur mobile, la carte occupe toute la largeur.",
+  description_en:
+    "A 'small' map will be 50% of the page width, a 'medium' map 65% and a 'large' map 80% (default size). On mobile, the map takes the full width.",
+  name: "size",
+  type: "select",
+  options: [
+    { value: "small", label: "Petite" },
+    { value: "medium", label: "Moyenne" },
+    { value: "large", label: "Grande" },
+  ],
+  required: {
+    value: false,
+  },
+};
+
 const simpleMapInputs: InputType[] = [
   {
     label_fr: "Nom de la carte en langue 1",
@@ -509,6 +529,7 @@ const simpleMapInputs: InputType[] = [
       value: false,
     },
   },
+  mapSizeInput,
 ];
 
 const comparisonMapInputs: InputType[] = [
@@ -566,6 +587,7 @@ const comparisonMapInputs: InputType[] = [
       },
     },
   },
+  mapSizeInput,
 ];
 
 const scrollMapInputs: InputType[] = [

@@ -68,6 +68,7 @@ type BlockContentType = {
   content2_lang1: string;
   content2_lang2: string;
   content3?: string | null;
+  size?: string | null;
   points?: PointType[];
   groupedPoints?: GroupedTyped[];
   children: BlockContentType[];
