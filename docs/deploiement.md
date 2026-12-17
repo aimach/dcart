@@ -9,7 +9,7 @@ cd ~/dev/dcart
 scripts/deploy.sh
 ```
 
-1. Taper le mot de passe `dcartmap` quand `user01.huma-num.fr` le demande.
+1. Taper le mot de passe du compte `dcartmap` quand `user01.huma-num.fr` le demande.
 2. Le taper une deuxième fois pour `wcluster-app-a.huma-num.fr`.
 3. Attendre la fin des builds, puis répondre `o` à « Déployer en production sur Huma-Num ? ».
 4. Vérifier à la fin que `app` est `online` et que les logs affichent les connexions aux bases et `Server running on …`.
