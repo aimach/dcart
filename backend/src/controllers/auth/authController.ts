@@ -170,17 +170,24 @@ export const authController = {
       // vérification du token
       const decoded = jwtService.verifyToken(refreshToken) as jwt.JwtPayload;
 
-      // le refreshToken ne contient que l'id : on relit le statut en base
-      // pour que le nouvel accessToken porte le même userStatus qu'à la connexion
-      const user = await User.findOne({
-        where: { id: decoded.userId },
-        select: ["id", "status"],
-      });
+      // le refreshToken doit toujours être enregistré en base : il en est supprimé
+      // à la déconnexion et remplacé à chaque nouvelle connexion
+      const refreshTokenInDB = await dcartDataSource
+        .getRepository(RefreshToken)
+        .findOne({
+          where: { token: refreshToken },
+          relations: { user: true },
+        });
+      const user = refreshTokenInDB?.user;
 
-      if (!user) {
-        res.status(403).json({ message: "Utilisateur non trouvé" });
+      if (!user || user.id !== decoded.userId) {
+        res.clearCookie("refreshToken");
+        res.status(403).json({ message: "Refresh token révoqué" });
         return;
       }
+
+      // le refreshToken ne contient que l'id : le statut est relu en base
+      // pour que le nouvel accessToken porte le même userStatus qu'à la connexion
 
       const newAccessToken = jwtService.generateAccessToken(
         user.id,
