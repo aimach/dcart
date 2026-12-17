@@ -1,12 +1,33 @@
 /* cette classe est INDISPENSABLE pour afficher la carte (avoir au minmum la height de défini) */
 
 [id*="simple-map-"] {
-	height: 70vh;
-	width: 80vw;
+	/* taille "grande" par défaut, modifiable dans le formulaire de la carte */
+	--map-width: 80vw;
+	--map-height: 70vh;
+	height: var(--map-height);
+	width: var(--map-width);
+}
+
+[id*="simple-map-"][data-size="medium"] {
+	--map-width: 65vw;
+	--map-height: 60vh;
+}
+
+[id*="simple-map-"][data-size="small"] {
+	--map-width: 50vw;
+	--map-height: 45vh;
 }
 
 /* Spécificer l'id de la carte permet de s'assurer que ça ne s'applique que container leaflet de cette carte */
 [id*="simple-map-"] .leaflet-container {
-	height: 70vh;
-	width: 80vw;
+	height: 100%;
+	width: 100%;
+}
+
+/* sur tablette et mobile, la carte prend toute la largeur quelle que soit la taille choisie */
+@media (max-width: 768px) {
+	/* [data-size] : même spécificité que les règles de taille, pour les surcharger */
+	[id*="simple-map-"][data-size] {
+		--map-width: 90vw;
+	}
 }

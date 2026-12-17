@@ -56,6 +56,7 @@ export type comparisonMapInputsType = {
   content1_lang2: string;
   content2_lang1: string;
   content2_lang2: string;
+  size?: string;
   leftColorId?: string;
   leftIconId?: string;
   rightColorId?: string;
@@ -340,7 +341,11 @@ const ComparisonMapForm = () => {
     setValue,
     formState: { errors },
   } = useForm<comparisonMapInputsType>({
-    defaultValues: block as comparisonMapInputsType,
+    // taille "grande" par défaut (nouveau bloc ou bloc créé avant l'option de taille)
+    defaultValues: {
+      ...(block as comparisonMapInputsType),
+      size: block?.size || "large",
+    },
   });
 
   const [selectedFiles, setSelectedFiles] = useState<
@@ -463,14 +468,12 @@ const ComparisonMapForm = () => {
             if (input.type === "select") {
               return (
                 <div key={input.name} className={style.mapFormInputContainer}>
-                  <div className={style.labelContainer}>
-                    <label htmlFor={input.name}>
-                      {input[`label_${language}`]}{" "}
-                      {input.required.value && (
-                        <span style={{ color: "#9d2121" }}>*</span>
-                      )}
-                    </label>
-                  </div>
+                  <LabelComponent
+                    htmlFor={input.name}
+                    label={input[`label_${language}`]}
+                    description={input[`description_${language}`] ?? ""}
+                    isRequired={input.required.value}
+                  />
                   <div className={style.inputContainer}>
                     <select
                       {...register(

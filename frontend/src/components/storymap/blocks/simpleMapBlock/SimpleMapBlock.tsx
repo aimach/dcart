@@ -64,16 +64,29 @@ const SimpleMapBlock = ({ blockContent, mapName }: SimpleMapBlockProps) => {
     fetchAllPoints();
   }, [fetchAllPoints]);
 
-  // on met à jour les limites de la carte
+  // on met à jour les limites de la carte (aussi quand la taille choisie change)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: blockContent.size modifie la taille du conteneur
   useEffect(() => {
     if (!map || points.length === 0) return;
 
+    // Leaflet garde en cache la taille du conteneur : on la recalcule avant de cadrer
+    map.invalidateSize();
     const bounds: LatLngTuple[] = points.map(({ latitude, longitude }) => [
       latitude,
       longitude,
     ]);
     map.fitBounds(bounds, { padding: [50, 50] });
-  }, [points, map]);
+  }, [points, map, blockContent.size]);
+
+  // si le conteneur change de taille (fenêtre, aperçu du backoffice), Leaflet doit recalculer ses tuiles
+  useEffect(() => {
+    if (!map) return;
+
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+
+    return () => observer.disconnect();
+  }, [map]);
 
   // récupérer les formes et les couleurs des attestations
   const allColorsAndShapes = useMemo(() => {
@@ -128,6 +141,8 @@ const SimpleMapBlock = ({ blockContent, mapName }: SimpleMapBlockProps) => {
     <>
       <div
         id={mapName}
+        // taille choisie dans le formulaire ("grande" pour les blocs créés avant l'option)
+        data-size={blockContent.size || "large"}
         style={{ filter: hasGrayScale ? "grayscale(100%)" : "none" }}
       >
         <MapContainer
