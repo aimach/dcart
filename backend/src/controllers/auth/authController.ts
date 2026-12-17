@@ -169,9 +169,22 @@ export const authController = {
 
       // vérification du token
       const decoded = jwtService.verifyToken(refreshToken) as jwt.JwtPayload;
+
+      // le refreshToken ne contient que l'id : on relit le statut en base
+      // pour que le nouvel accessToken porte le même userStatus qu'à la connexion
+      const user = await User.findOne({
+        where: { id: decoded.userId },
+        select: ["id", "status"],
+      });
+
+      if (!user) {
+        res.status(403).json({ message: "Utilisateur non trouvé" });
+        return;
+      }
+
       const newAccessToken = jwtService.generateAccessToken(
-        decoded.userId,
-        decoded.userStatus,
+        user.id,
+        user.status,
       );
 
       res.json({ accessToken: newAccessToken });

@@ -18,24 +18,27 @@ import { useModalStore } from "../utils/stores/storymap/modalStore";
  * @returns HeaderComponent
  */
 const ProtectedLayout = () => {
-	const { token } = useContext(AuthContext);
+	const { token, isAuthChecked } = useContext(AuthContext);
 	const navigate = useNavigate();
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: ignore "navigate" dans le tableau de dépendances
 	useEffect(() => {
-		const checkAuthentication = async () => {
-			if (!token) {
-				navigate("/authentification");
-			}
-		};
-		checkAuthentication();
-	}, [token]);
+		// on attend la restauration de la session (rechargement de la page)
+		// avant de rediriger vers la page de connexion
+		if (isAuthChecked && !token) {
+			navigate("/authentification");
+		}
+	}, [token, isAuthChecked]);
 
 	// définition de l'état pour l'affichage du menu
 	const [menuIsOpen, setMenuIsOpen] = useState<boolean>(false);
 
 	const { isTimeoutReached } = useContext(SessionContext);
 	const { closeDeleteModal } = useModalStore();
+
+	// tant que la session n'est pas restaurée, on n'affiche pas les pages du backoffice
+	// (elles lanceraient leurs requêtes sans token)
+	if (!isAuthChecked || !token) return null;
 
 	return menuIsOpen ? (
 		<AppMenuComponent setMenuIsOpen={setMenuIsOpen} />
