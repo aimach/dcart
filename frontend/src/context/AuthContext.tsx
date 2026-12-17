@@ -3,6 +3,11 @@ import { useState, createContext, useEffect, useLayoutEffect } from "react";
 // import des services
 import { refreshAccessToken } from "../utils/api/authAPI";
 import { apiClient } from "../utils/api/apiClient";
+import { jwtService } from "../utils/functions/auth";
+// import des types
+import type { JwtPayload } from "jwt-decode";
+
+type AccessTokenPayload = JwtPayload & { userId?: string; userStatus?: string };
 
 type AuthContextType = {
 	token: string | null;
@@ -11,6 +16,8 @@ type AuthContextType = {
 	setIsAdmin: React.Dispatch<React.SetStateAction<boolean>>;
 	userId: null | string;
 	setUserId: React.Dispatch<React.SetStateAction<string | null>>;
+	// passe à true une fois la session restaurée (ou non) au chargement de l'application
+	isAuthChecked: boolean;
 };
 
 export const AuthContext = createContext<AuthContextType>({
@@ -20,6 +27,7 @@ export const AuthContext = createContext<AuthContextType>({
 	setIsAdmin: () => {},
 	userId: null,
 	setUserId: () => {},
+	isAuthChecked: false,
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -28,19 +36,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 	const [token, setToken] = useState<string | null>(null);
 	const [isAdmin, setIsAdmin] = useState<boolean>(false);
 	const [userId, setUserId] = useState<string | null>(null);
+	const [isAuthChecked, setIsAuthChecked] = useState<boolean>(false);
 
+	// enregistre un accessToken rafraîchi et en déduit le statut et l'id de l'utilisateur,
+	// comme le fait le formulaire de connexion
+	const applyAccessToken = (accessToken: string | null | undefined) => {
+		if (!accessToken) {
+			setToken(null);
+			setIsAdmin(false);
+			setUserId(null);
+			return;
+		}
+		const decodedToken = jwtService.verifyToken(
+			accessToken,
+		) as AccessTokenPayload;
+		setToken(accessToken);
+		setIsAdmin(decodedToken.userStatus === "admin");
+		setUserId(decodedToken.userId ?? null);
+	};
+
+	// au chargement (ou rechargement) de la page, restauration de la session
+	// à partir du refreshToken stocké en cookie
+	// biome-ignore lint/correctness/useExhaustiveDependencies: exécuté une seule fois au montage
 	useEffect(() => {
-		const fetchProfile = async () => {
+		const restoreSession = async () => {
 			try {
-				const response = await refreshAccessToken();
-				if (response) {
-					setToken(response.accessToken);
-				}
+				// refreshAccessToken renvoie directement l'accessToken (ou undefined)
+				applyAccessToken(await refreshAccessToken());
 			} catch {
-				setToken(null);
+				applyAccessToken(null);
+			} finally {
+				setIsAuthChecked(true);
 			}
 		};
-		fetchProfile();
+		restoreSession();
 	}, []);
 
 	useLayoutEffect(() => {
@@ -65,15 +94,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 			async (error) => {
 				const originalRequest = error.config;
 
-				if (error.response.status === 401) {
+				// une seule tentative de rafraîchissement par requête, pour éviter de boucler sur des 401
+				if (error.response?.status === 401 && !originalRequest._retry) {
 					try {
 						const accessToken = await refreshAccessToken();
-						setToken(accessToken);
-						originalRequest.headers.Authorization = `Bearer ${accessToken}`;
-						originalRequest._retry = true;
-						return apiClient(originalRequest);
+						applyAccessToken(accessToken);
+						// refreshAccessToken renvoie undefined si le refreshToken est absent ou invalide
+						if (accessToken) {
+							originalRequest.headers.Authorization = `Bearer ${accessToken}`;
+							originalRequest._retry = true;
+							return apiClient(originalRequest);
+						}
 					} catch {
-						setToken(null);
+						applyAccessToken(null);
 					}
 				}
 
@@ -88,7 +121,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
 	return (
 		<AuthContext.Provider
-			value={{ token, setToken, isAdmin, setIsAdmin, userId, setUserId }}
+			value={{
+				token,
+				setToken,
+				isAdmin,
+				setIsAdmin,
+				userId,
+				setUserId,
+				isAuthChecked,
+			}}
 		>
 			{children}
 		</AuthContext.Provider>
