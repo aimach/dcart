@@ -16,6 +16,7 @@ import EditorComponent from "../wysiwygBlock/EditorComponent";
 import { IconOptionsContext } from "../../../../context/IconOptionsContext";
 // import des custom hooks
 import { useShallow } from "zustand/shallow";
+import { POINTS_CSV_TUTORIAL_URL } from "../../../../utils/menu/tutorialLinks";
 import { uploadParsedPointsForComparisonMap } from "../../../../utils/api/storymap/postRequests";
 import { comparisonMapInputs } from "../../../../utils/forms/storymapInputArray";
 import { displayBrushCleaningButton } from "../../../../utils/functions/common";
@@ -517,7 +518,7 @@ const ComparisonMapForm = () => {
           </div>
           <div className={style.helpContainer}>
             <a
-              href="https://sharedocs.huma-num.fr/wl/?id=dJrDrFA2uDDRqqo5PGnmnkNzaNpFWSEW&fmode=open"
+              href={POINTS_CSV_TUTORIAL_URL}
               target="_blank"
               rel="noreferrer"
             >

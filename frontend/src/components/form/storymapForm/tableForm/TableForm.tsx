@@ -10,6 +10,7 @@ import LabelComponent from "../../inputComponent/LabelComponent";
 import FormTitleComponent from "../common/FormTitleComponent";
 import EditorComponent from "../wysiwygBlock/EditorComponent";
 // import des custom hooks
+import { TABLE_CSV_TUTORIAL_URL } from "../../../../utils/menu/tutorialLinks";
 import { useTranslation } from "../../../../utils/hooks/useTranslation";
 // import des services
 import { useShallow } from "zustand/shallow";
@@ -211,7 +212,7 @@ const TableForm = () => {
       <FormTitleComponent action={action as string} translationKey="table" />
       <div className={style.helpContainer}>
         <a
-          href="https://sharedocs.huma-num.fr/wl/?id=z18NTMXobtyLBHgpTRA0B5l41T0plfQZ&fmode=open"
+          href={TABLE_CSV_TUTORIAL_URL}
           target="_blank"
           rel="noreferrer"
         >
