@@ -9,6 +9,7 @@ import ModalComponent from "../../../common/modal/ModalComponent";
 import UpdatePointSetContent from "../../../common/modal/UpdatePointSetContent";
 import TooltipComponent from "../../../common/tooltip/TooltipComponent";
 // import du context
+import { POINTS_CSV_TUTORIAL_URL } from "../../../../utils/menu/tutorialLinks";
 import { useTranslation } from "../../../../utils/hooks/useTranslation";
 // import des services
 import { useMapFormStore } from "../../../../utils/stores/builtMap/mapFormStore";
@@ -240,7 +241,7 @@ const UploadForm = () => {
 			</div>
 			<div className={style.helpContainer}>
 				<a
-					href="https://sharedocs.huma-num.fr/wl/?id=dJrDrFA2uDDRqqo5PGnmnkNzaNpFWSEW&fmode=open"
+					href={POINTS_CSV_TUTORIAL_URL}
 					target="_blank"
 					rel="noreferrer"
 				>

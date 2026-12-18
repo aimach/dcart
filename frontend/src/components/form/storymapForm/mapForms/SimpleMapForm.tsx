@@ -13,6 +13,7 @@ import PointSetUploadForm from "../../mapForm/pointSetUploadForm/PointSetUploadF
 import FormTitleComponent from "../common/FormTitleComponent";
 import EditorComponent from "../wysiwygBlock/EditorComponent";
 // import du context
+import { POINTS_CSV_TUTORIAL_URL } from "../../../../utils/menu/tutorialLinks";
 import { useTranslation } from "../../../../utils/hooks/useTranslation";
 // import des services
 import { useShallow } from "zustand/shallow";
@@ -485,7 +486,7 @@ const SimpleMapForm = () => {
               </div>
               <div className={style.helpContainer}>
                 <a
-                  href="https://sharedocs.huma-num.fr/wl/?id=dJrDrFA2uDDRqqo5PGnmnkNzaNpFWSEW&fmode=open"
+                  href={POINTS_CSV_TUTORIAL_URL}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -502,7 +503,7 @@ const SimpleMapForm = () => {
             <>
               <div className={style.helpContainer}>
                 <a
-                  href="https://sharedocs.huma-num.fr/wl/?id=dJrDrFA2uDDRqqo5PGnmnkNzaNpFWSEW&fmode=open"
+                  href={POINTS_CSV_TUTORIAL_URL}
                   target="_blank"
                   rel="noreferrer"
                 >

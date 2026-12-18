@@ -15,6 +15,7 @@ import EditorComponent from "../wysiwygBlock/EditorComponent";
 // import du contexte
 import { IconOptionsContext } from "../../../../context/IconOptionsContext";
 // import des custom hooks
+import { POINTS_CSV_TUTORIAL_URL } from "../../../../utils/menu/tutorialLinks";
 import { useTranslation } from "../../../../utils/hooks/useTranslation";
 // import des services
 import { useShallow } from "zustand/shallow";
@@ -485,7 +486,7 @@ const StepForm = ({ scrollMapContent }: StepFormProps) => {
         })}
         <div className={style.helpContainer}>
           <a
-            href="https://sharedocs.huma-num.fr/wl/?id=dJrDrFA2uDDRqqo5PGnmnkNzaNpFWSEW&fmode=open"
+            href={POINTS_CSV_TUTORIAL_URL}
             target="_blank"
             rel="noreferrer"
           >
